@@ -1,0 +1,17 @@
+tetos.csv.gz | T=4512 W=35 | B=8360 E=46 | faixa coberta
+tetos.csv.gz | T=50000 W=35 | B=8739 E=4 | faixa coberta
+tetos.csv.gz | T=300000 W=35 | B=8810 E=2 | faixa coberta
+tetos.csv.gz | T=1500000 W=35 | B=8870 E=0 | faixa coberta
+tetos.csv.gz | T=871804 W=35 | B=8868 E=0 | faixa coberta
+coroa_a.csv.gz | T=4512 W=1 | B=3774 E=0 | faixa coberta
+coroa_a.csv.gz | T=4512 W=5 | B=6009 E=33 | faixa coberta
+coroa_a.csv.gz | T=4512 W=35 | B=8360 E=46 | faixa coberta
+pequeno.csv | prioridade | (E,B)=(2,7) | faixa coberta
+pequeno.csv | fixadas | (E,B)=(2,7) | faixa coberta
+pequeno.csv | otimo | (E,B)=(2,5) | faixa coberta
+otimo35.csv.gz | prioridade | (E,B)=(46,8065) | faixa coberta
+otimo35.csv.gz | fixadas | (E,B)=(46,7821) | faixa coberta
+otimo35.csv.gz | otimo | (E,B)=(46,7821) | faixa coberta
+ref-205 | pesos (1, 0) | (E,B,C)=(456,12321,12124) | faixa coberta
+ref-205 | pesos (19, 10) | (E,B,C)=(456,12804,10755) | faixa coberta
+ref-205 | pesos (0, 1) | (E,B,C)=(456,14243,9593) | faixa coberta

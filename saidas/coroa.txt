@@ -1,0 +1,6 @@
+check-h5 | N=13498327551799 h=16 T=4568 W=35 | blocos locais=1316, exceções locais=4, mínimo certificado=3
+check-h5 | N=13498327551799 h=64 T=13963 W=35 | blocos locais=562, exceções locais=0, mínimo certificado=0
+check-h5 | N=13498327551799 h=64 T=14000 W=35 | blocos locais=543, exceções locais=1, mínimo certificado=0
+check-h5 | N=254521463409977 h=8 T=3361 W=5 | blocos locais=3806, exceções locais=22, mínimo certificado=21
+check-h5 | z=2845871 | admissíveis perdidas=[(2551, 4252), (2584, 4307), (2614, 4357), (2626, 4377)]
+check-h5 | primeiro teto sem exceções=13963 no caso h=64 | borda 2629/3286 confirmada

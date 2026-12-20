@@ -1,0 +1,12 @@
+OK | integridade.py
+OK | pequenos.py
+OK | ausencias.py
+OK | coberturas.py
+OK | espacamentos.py
+OK | mascaras.py
+OK | registros.py
+OK | coroa.py
+OK | otimos.py
+OK | moveis.py
+OK | superior.py
+OK | vizinhanca.py

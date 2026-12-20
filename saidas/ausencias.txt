@@ -1,0 +1,8 @@
+check-h3 | W=5 | 50 inteiros privados, 33 exceções privadas
+check-h3 | W=35 | 50 inteiros privados, 43 exceções privadas
+check-h4 | T=50000 | privadas excepcionais verificadas=[(1, 1), (2, 3), (3, 5), (1, 2)]
+check-h4 | T=300000 | privadas excepcionais verificadas=[(1, 1), (1, 2)]
+check-h3 | W=35 | 46 marcas sem admissível, nenhum bloco cobre duas, um intervalo maximal por marca
+check-h4 | z=230088496 | nenhuma admissível com v<=871803 | 871803/871804 cobre
+check-h10 | z=529929794 | 608 pares, falhas={1: 99, 2: 204, 3: 224, 4: 81}
+check-h10/check-h11 | V>720 | 529929793 a 529929795 ambíguos, 4 maximais, vizinhos cobertos

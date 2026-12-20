@@ -1,0 +1,16 @@
+check-h3 | N=52940715996878791 h=64 T=4512 | [162697136,230088496] | 3094275 intervalos
+check-h3 | W=5 | privadas=50, excepcionais privadas=33, adicionais no certificado=[]
+check-h3 | W=35 | privadas=50, excepcionais privadas=43, adicionais no certificado=[(12, 23), (13, 18), (13, 19)]
+check-h3/check-h10 | W=1 | E*=0 B*=3735 fixadas=3735 sem admissível=0 ambíguos=0
+check-h3/check-h10 | W=5 | E*=33 B*=5695 fixadas=5695 sem admissível=110185 ambíguos=0
+check-h8 | W=35 | maior alcance nas duas classes, B_P=8065
+check-h3/check-h10 | W=35 | E*=46 B*=7821 fixadas=7821 sem admissível=150114 ambíguos=0
+check-h3/check-h10 | W=385 | E*=53 B*=10540 fixadas=10540 sem admissível=170292 ambíguos=0
+check-h3/check-h10 | W=5005 | E*=456 B*=12321 fixadas=12626 sem admissível=590075 ambíguos=308430
+check-h10 | Remover qualquer primo de 5005 restaura cobertura em todos os ambíguos.
+check-h12 | pesos (1,0) | (E,B,C)=(456, 12321, 12124)
+check-h12 | pesos (19,10) | (E,B,C)=(456, 12804, 10755)
+check-h12 | pesos (0,1) | (E,B,C)=(456, 14243, 9593)
+check-h12 | camadas | extremos e retas de suporte de 44 pares confirmados
+check-h12 | falhas em dois ou mais primos | extremos e retas de suporte de 13 pares confirmados
+check-h12 | (B,S) = (12321, 312) e (13120, 65) para E=456

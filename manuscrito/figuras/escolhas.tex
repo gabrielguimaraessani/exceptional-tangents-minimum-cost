@@ -1,0 +1,42 @@
+% Inclusive endpoints from dados/pequeno.csv.
+% Horizontal coordinate 471 - z; each bar joins the two endpoint integers of the block.
+\begin{figure}[ht]
+\centering
+\begingroup
+\setlength{\unitlength}{2.27pt}
+\newcommand{\barra}[5]{%
+  \put(#1,#2){\color{#5}\linethickness{1.6pt}\line(1,0){#3}}%
+  \put(#1,#2){\color{#5}\makebox(#3,8)[c]{\scriptsize \(#4\)}}}
+\begin{picture}(167,59)(-23,0)
+\sffamily\footnotesize
+\color{black!45}
+\multiput(106,3)(0,3){16}{\line(0,1){1.45}}
+\multiput(135,3)(0,3){16}{\line(0,1){1.45}}
+\put(0,50){\vector(1,0){139}}
+\color{tinta}
+\put(0,55){\makebox(0,0){\(z=471\)}}
+\put(106,55){\makebox(0,0){\(365\)}}
+\put(135,55){\makebox(0,0){\(336\)}}
+\put(-22,36){\makebox(20,0)[l]{Fixed}}
+\put(-22,12){\makebox(20,0)[l]{Joint}}
+\barra{0}{40}{43}{1/1}{tinta}
+\barra{43}{31}{17}{19/24}{tinta}
+\barra{60}{40}{15}{19/26}{tinta}
+\barra{70}{31}{19}{11/16}{tinta}
+\barra{88}{40}{17}{17/27}{tinta}
+\barra{104}{31}{30}{5/9}{realce}
+\barra{108}{40}{29}{1/2}{realce}
+\barra{0}{16}{43}{1/1}{tinta}
+\barra{43}{7}{17}{19/24}{tinta}
+\barra{60}{16}{15}{19/26}{tinta}
+\barra{62}{7}{46}{2/3}{realce}
+\barra{108}{16}{29}{1/2}{realce}
+\end{picture}
+\endgroup
+\caption{Two coverings of \([334,471]\). The coordinate \(z\) decreases to the
+right. Vertical dashed lines indicate the witness marks. The exceptions, shown
+in red, are \(5/9,1/2\) above and \(2/3,1/2\) below. The joint choice also
+covers the segment that otherwise required \(11/16\) and \(17/27\).}
+\label{fig:escolhas}
+\end{figure}
+

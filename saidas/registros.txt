@@ -1,0 +1,23 @@
+check-h5/check-h6 | grade histórica | 33 falhas em 1296, 1296 percursos reparados com E ótimo, 48 controles adicionais
+check-h6 | totais arquivados | 12931 ativações e 46347 testes explícitos
+check-h6 | ref-214 | 3689 substitutos válidos nos primeiros passos, 41613/189936 testes com/sem poda na tabela
+check-h7 | painel.csv.gz | registros=321 | acertos de P e fixação=[67, 303], acordo integral entre camadas e global
+check-h7 | adicional.csv.gz | registros=1397 | acertos de P e fixação=[872, 1366], acordo integral entre camadas e global
+check-m11 | seleção W=1 | 11 registros | mediana=81.43 ms
+check-m11 | seleção W=5 | 11 registros | mediana=134.99 ms
+check-m11 | seleção W=35 | 11 registros | mediana=366.08 ms
+check-m11 | denso1, arvore, lote=64 | 51 registros | mediana=1.483 ms
+check-m11 | mascaras_exatas, arvore, lote=64 | 51 registros | mediana=1.127 ms
+check-m11 | compartilhado, arvore, lote=64 | 51 registros | mediana=2.729 ms
+check-m11 | seis_fases, arvore, lote=64 | 51 registros | mediana=1.729 ms
+check-m11 | denso1, arvore, lote=1 | 51 registros | mediana=1.871 ms
+check-m11 | mascaras_exatas, arvore, lote=1 | 51 registros | mediana=1.981 ms
+check-m11 | denso1, horner, lote=64 | 51 registros | mediana=0.727 ms
+check-m11 | mascaras_exatas, horner, lote=64 | 51 registros | mediana=0.701 ms
+check-m11 | lote 64, preparo_ms | livre=0.01556, máscaras exatas=0.04087
+check-m11 | lote 64, pontos_ms | livre=0.16563, máscaras exatas=0.41765
+check-m11 | lote 64, polinomios_ms | livre=0.00226, máscaras exatas=0.02689
+check-m11 | lote 64, avaliacao_ms | livre=1.27163, máscaras exatas=0.55915
+check-m11 | lote 64, mdc_ms | livre=0.02532, máscaras exatas=0.06443
+check-m11 | lote 64, excecoes_ms | livre=0.00011, máscaras exatas=0.01284
+check-m11 | mediana das razões pareadas=0,754 | sem cronometragem nova

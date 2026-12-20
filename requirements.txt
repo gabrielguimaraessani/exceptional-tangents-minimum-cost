@@ -1,0 +1,2 @@
+# Python 3.10 ou posterior. Execução conferida em Python 3.12.3.
+# Não há pacotes de terceiros. Todos os verificadores usam a biblioteca padrão.

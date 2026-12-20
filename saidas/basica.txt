@@ -1,0 +1,7 @@
+OK | integridade.py
+OK | pequenos.py
+OK | ausencias.py
+OK | coberturas.py
+OK | espacamentos.py
+OK | mascaras.py
+OK | registros.py

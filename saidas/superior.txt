@@ -1,0 +1,15 @@
+check-m10 | N=50493942287 T=564 | tangentes=97047 privadas excepcionais=0 E*=0
+  livre | B=38, camadas na imagem=114
+  duas_vias | B=84, camadas na imagem=63
+check-m10 | N=807819461599 T=1128 | tangentes=386941 privadas excepcionais=1 E*=1
+  livre | B=92, camadas na imagem=270
+  duas_vias | B=206, camadas na imagem=121
+check-m10 | N=12925230587627 T=2255 | tangentes=1546497 privadas excepcionais=1 E*=2
+  livre | B=237, camadas na imagem=696
+  duas_vias | B=528, camadas na imagem=375
+check-m10 | N=206800093705141 T=4510 | tangentes=6182925 privadas excepcionais=2 E*=4
+  livre | B=585, camadas na imagem=1652
+  duas_vias | B=1317, camadas na imagem=916
+check-m10 | N=3308799957117667 T=9020 | tangentes=24733741 privadas excepcionais=5 E*=8
+  livre | B=1477, camadas na imagem=4303
+  duas_vias | B=3344, camadas na imagem=2238

@@ -1,0 +1,12 @@
+check-h10 | N=557255091092931227 | descobertos=133525 ambíguos=15
+check-h10 | N=557255396384554843 | descobertos=133750 ambíguos=30
+check-h10 | N=557255573562729263 | descobertos=133378 ambíguos=0
+check-h10 | N=557255621264545453 | descobertos=133920 ambíguos=0
+check-h10 | N=557256186871794563 | descobertos=133679 ambíguos=0
+check-h10 | N=557256365412878017 | descobertos=133761 ambíguos=3
+check-h10 | N=557256665252865497 | descobertos=133456 ambíguos=45
+check-h10 | N=557256937834672297 | descobertos=133302 ambíguos=30
+check-h10 | N=557257285376475967 | descobertos=133363 ambíguos=0
+check-h10 | N=557257837354634737 | descobertos=133468 ambíguos=0
+check-h10 | N=557258047242625973 | descobertos=133519 ambíguos=8
+check-h10 | 6 entradas com ambiguidade e 5 sem ambiguidade, mesma assinatura e teto

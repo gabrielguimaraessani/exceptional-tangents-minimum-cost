@@ -1,0 +1,1133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[a4paper,hmargin=27mm,vmargin=26mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{tinta}{RGB}{20,59,79}
+\definecolor{realce}{RGB}{150,56,31}
+\hypersetup{colorlinks=true,linkcolor=tinta,citecolor=tinta,urlcolor=tinta,
+ pdftitle={Exceptional Tangents and Minimum-Cost Coverings under Quadratic Filters},
+ pdfauthor={Gabriel Magalh\~aes Nunes Guimar\~aes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{certificate}[theorem]{Finite verification}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\faixa}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\vp}{\varphi}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\title{\color{tinta}\bfseries Exceptional Tangents and Minimum-Cost Coverings under Quadratic Filters}
+\author{Gabriel Magalh\~aes Nunes Guimar\~aes\\
+\small ORCID: \href{https://orcid.org/0000-0001-6289-2233}{0000-0001-6289-2233}}
+\date{\small December 2026 \(\cdot\) License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We cover every integer in a range of abscissas of the hyperbola \(xy=N\) by
+sublevel sets of \(vx+uN/x\) with height measured from the vertex. We minimize
+first the number of tangents that fail a quadratic filter and then the number
+of blocks. For a fixed filter and the standard denominator cap, choosing the
+longest admissible reach and resorting to an exception only when unavoidable
+incurs a relative error \(O_W(V^{-1/8})\) in the secondary cost, where
+\(V=(\sqrt N/h)^{1/3}\). For \(V\) sufficiently large, at every position
+without an admissible tangent there is a single interval that contains all
+competing intervals. This dominance property allows both minima to be obtained
+in two passes using exact decision queries. We give a sufficient threshold in
+terms of modular gaps, a lower bound for growing filters, and finite
+certificates separating the two objectives. As an application, the analysis of
+common forbidden-residue masks distinguishes structural query counts from
+factorization runtime.
+\end{abstract}
+
+\section{The problem and its two costs}\label{sec:modelo}
+A linear combination of two cofactors varies slowly near its minimum. This is
+the mechanism behind the rational directions in Lehman's dissection \cite{R01}
+and the local approximations described by Harvey \cite{R06}. A direction with
+a small modular image leaves fewer heights to test, yet such a direction may
+be absent precisely where a long interval would be most useful. What is the
+price of prioritizing directions with small modular image?
+
+Let \(N\) be a positive odd non-square integer, \(X=\sqrt N\),
+\(\faixa=[\ceil{X/\sqrt2},\floor X]\cap\Z\), \(h\ge2\) an even integer, and
+\(T\) a positive integer cap. The arithmetic interpretation uses \(N=pq\) with
+primes \(p<q\le2p\), so that \(p\in\faixa\), though all covering proofs are
+independent of primality. For positive integers \(u,v\) with \(\gcd(u,v)=1\)
+and \(v\le T\), set
+\[
+ H_{u,v}(z)=vz+uN/z,\qquad
+ S_0=\min\{s\in\Z:s\ge2\sqrt{Nuv},\ s\equiv u+v\bmod 2\}.
+\]
+A \emph{block} is the integer interval
+\[
+ I_{u,v}=\{z\in\faixa:vz^2+uN\le(S_0+h)z\}.
+ \tag{1}\label{bloco}
+\]
+We call \(u/v\) a \emph{tangent}. We retain tangents whose center falls outside
+\(\faixa\) whenever the clipped interval is nonempty. Endpoints are inclusive.
+There are \(L=1+h/2\) parity layers available: if \(p\in I_{u,v}\), then
+\(vp+uq=S_0+2r\) for some \(0\le r<L\). Covering an integer in \eqref{bloco}
+by itself says nothing about its divisibility.
+
+Fix a squarefree modulus \(W\) coprime to \(N\) whose prime factors satisfy
+\(\ell\ge5\). A tangent is \emph{admissible} if \(\chi_\ell(Nuv)=-1\) for
+every \(\ell\mid W\), where \(\chi_\ell\) denotes the Legendre symbol (with
+value \(0\) on multiples of \(\ell\)). All other tangents are
+\emph{exceptional}. For \(W=1\) every tangent is admissible. For a covering by
+\(B\) blocks, let \(E\) be the number of exceptions, and write
+\((E_*,B_*)=\min_{\mathrm{lex}}(E,B)\). Each used block is counted once;
+duplicates may be discarded.
+
+In the asymptotic statements for the lower range we adopt the regime
+\[
+ 2\le h\le X/4,\qquad V=(X/h)^{1/3}\longrightarrow\infty,\qquad
+ T_0=\ceil{2(2N)^{1/4}/\sqrt h}+2\asymp V^{3/2}.
+ \tag{2}\label{regime}
+\]
+A greedy walk starts from the largest pending integer \(z\), picks an interval
+containing \(z\), and continues immediately below the left endpoint of that
+interval. Greater reach means smaller left endpoint. The \emph{admissible-priority
+policy} \(P\) maximizes reach among admissible tangents whenever at least one
+covers \(z\), and maximizes reach among all tangents only when none is
+admissible. Denote its block count by \(B_P\).
+
+\begin{theorem}[Cost of admissible priority]\label{t:h8}
+In \eqref{regime}, with \(W\) fixed and \(T=T_0\), the policy \(P\) uses
+\(E_*\) exceptions and satisfies
+\[
+ B_*=\Theta_W(V^2),\qquad
+ 0\le B_P-B_*\ll_W V^{15/8},\qquad B_P/B_*=1+O_W(V^{-1/8}).
+\]
+\end{theorem}
+
+\begin{theorem}[Dominance and both minima]\label{t:h9}
+In \eqref{regime}, for \(W\) fixed, \(V\) sufficiently large in terms of
+\(W\), and any \(T\ge T_0\), if no admissible tangent covers \(z\in\faixa\),
+then there exists a primitive anchor \(a/b\) covering \(z\) such that
+\[
+ b\le A\sqrt{V^3/T},\qquad
+ v\ge\kappa T,\quad I_{u,v}\subseteq I_{a,b}
+ \quad(z\in I_{u,v},\ u/v\ne a/b).
+\]
+The constants \(A,\kappa>0\) are absolute. It suffices that
+\(V\ge C_0(1+J_W(N)^{10/3})\), with \(C_0\) absolute and \(J_W(N)\) defined
+in Section~\ref{sec:ancoras}. For \(T=T_0\), a covering of cost \((E_*,B_*)\)
+can be constructed in \(O_W(V^2\pl N)\) bit operations using the decision
+algorithm of Section~\ref{sec:cone}.
+\end{theorem}
+
+Uniqueness refers to the maximal clipped interval; distinct tangents yielding
+the same clipped interval are indistinguishable for both costs.
+Section~\ref{sec:densidade} treats the case in which the number of filter
+primes grows. The finite verifications (Section~\ref{sec:finita}) and the
+application to common masks (Section~\ref{sec:mascaras}) may be read
+independently of the relative-error analysis.
+
+\section{Dependencies and literature positioning}\label{sec:dep}
+This paper does not claim priority over the external geometric, optimization,
+or arithmetic results cited below.
+
+\paragraph{Geometry and optimization.}
+The vertex geometry, the auxiliary covering by convergents and B\'ezout
+neighbors, and the moving-origin and step conventions belong to the companion
+paper \cite{Art1}. We reconstruct the needed lemmas here so that all constants
+and boundary conditions are explicit. Once the candidate intervals are listed,
+weighted interval covering on the line enjoys the classical integrality
+property recorded in the proof of Lemma~17 of Adjiashvili, Stiller, and
+Zenklusen \cite{R15}: with \(m\) intervals, charging \(1\) per block and a
+surcharge greater than \(m\) per exception already encodes the lexicographic
+order. Our focus is on exploiting the structure \emph{before} materializing
+the full list. The fixed-dimension convex integer feasibility algorithm is due
+to Khachiyan and Porkolab \cite{R14}; the abstract reduction to that oracle is
+distinct from our experimental enumeration prototype. The gap distribution of
+Farey fractions with divisibility constraints \cite{R19} uses a different
+normalization; here we maximize the spacing along a B\'ezout progression and
+require every integer to be covered. Likewise, descriptions of one-sided
+approximation records via convergents and semiconvergents \cite{R20} do not
+guarantee that a finite truncation of the fan hits an admissible tangent.
+
+\paragraph{Arithmetic and mask literature.}
+Sieving linear combinations of cofactors is studied by Hittmeir \cite{R07}.
+The exact image count modulo odd prime powers is due to Bower, Evans, Luo, and
+Miller \cite[Theorem 3.6]{R08}. We use the Chinese Remainder Theorem (CRT)
+\cite{R46}. On common forbidden residues, the November 2026 preprint of
+St\u anic\u a \cite{R09} employs a computable translation of nondegenerate
+quadratic images in the residue-known coefficient lattice of Harvey and
+Hittmeir \cite{R04}, avoiding \((\ell-\chi_\ell(-1))/4\) residues modulo each
+selected prime \(\ell\). Our treatment of masks in Section~\ref{sec:mascaras}
+is framed as an application of the covering theorems above and distinguishes
+the universal bound over \emph{all} primitive tangents (Proposition~\ref{p:m3},
+which includes \(\ell\mid uv\)) from that restricted lattice family. Collision
+search and bit-complexity bounds in Harvey and Harvey--Hittmeir
+\cite{R03,R04,R05} involve additional algorithmic stages.
+
+\paragraph{Scope of proofs and data.}
+The proposed contribution lies in the specialization to quadratic-filter
+coverings, the quantifiers of Theorems~\ref{t:h8} and~\ref{t:h9}, the growing-filter
+lower bound, and the finite separating certificates. The computational data in
+Section~\ref{sec:finita} illustrate and stress-test the statements; they are
+not premises of any theorem.
+
+\section{Witnesses and joint choices}\label{sec:marcas}
+\begin{proposition}[Witnesses]\label{p:marcas}
+For any finite family of integer intervals of two classes covering an integer
+segment, choose any admissible interval covering the first pending point
+whenever one exists; otherwise mark that point and choose an exceptional
+interval of maximum reach. The number \(k\) of marks equals \(E_*\).
+\end{proposition}
+\begin{proof}
+Each mark requires an exception. After marking a point, the walk advances past
+every interval containing that mark because it selects one of maximum reach.
+Hence no interval contains two marks. Every covering therefore requires at
+least \(k\) exceptions, and the constructed covering uses exactly \(k\).
+\end{proof}
+If no interval at all covers the pending point, that point certifies
+infeasibility. Deciding the absence of admissible tangents is therefore
+essential before placing a mark; the silence of a truncated local search is
+not sufficient.
+
+Reverse the coordinate by setting \(x=\floor X-z\), so that the domain is
+traversed in increasing order \(0,\ldots,n-1\). Let \(w_1<\cdots<w_k\) be the
+marks. In layer \(i\), collect all exceptional intervals covering \(w_i\). It
+suffices to retain those maximal by inclusion, keeping one representative per
+pair of endpoints. Denote by \(C_{\mathrm{adm}}(a,b)\) the minimum number of
+admissible intervals needed to cover \([a,b]\cap\Z\), set to \(0\) if \(a>b\)
+and \(+\infty\) if infeasible. It can be computed greedily by maximum reach:
+replacing a first interval by another that covers the same starting point and
+extends further preserves coverage of the remaining segment.
+
+\begin{proposition}[Layer decomposition]\label{p:camadas}
+With \(I_0=[-1,-1]\), \(I_{k+1}=[n,n]\), and \(I_i=[l_i,r_i]\) chosen in layer
+\(i\), one has
+\[
+ B_*= k+\min_{I_1,\ldots,I_k}
+       \sum_{i=0}^k C_{\mathrm{adm}}(r_i+1,l_{i+1}-1).
+ \tag{3}\label{camadas}
+\]
+\end{proposition}
+\begin{proof}
+There is a bijection between the exceptions of any solution with \(E_*=k\) and
+the marks. Enlarging an interval in a layer preserves its mark and can only
+reduce the uncovered remainder. The left and right endpoints of consecutive
+layers are strictly increasing, because no option contains an adjacent mark.
+The remaining uncovered segments are precisely those in the sum. Any
+admissible interval serving two separated nonempty segments would have to
+contain a mark between them, which is impossible. Thus the costs add.
+Conversely, the union of the chosen layer intervals with minimum admissible
+coverings of the intermediate segments achieves the stated cost. The formula
+includes \(k=0\) and overlapping layer intervals.
+\end{proof}
+If layer \(i\) has \(m_i\) options (with \(m_0=m_{k+1}=1\)), dynamic
+programming has \(\sum_{i=0}^k m_i m_{i+1}\) transitions. The costs of
+locating marks, enumerating options, and evaluating \(C_{\mathrm{adm}}\) must
+be accounted for separately. Discarding contained intervals is safe only among
+alternatives of equal cost for the objective under consideration.
+
+\begin{certificate}\label{c:pequeno}
+For \(N=222\,473,\ h=4,\ T=28,\ W=35\), the witness marks are \(365\) and
+\(336\). The first greedy choice \(5/9\) reaches \(337\); fixing it together
+with \(1/2\) yields seven blocks even after re-optimizing the admissible
+intervals. Choosing \(2/3\) and \(1/2\) jointly yields five blocks with the
+same two exceptions.
+\end{certificate}
+\input{figuras/escolhas.tex}
+
+\section{Decision oracle for one or two points}\label{sec:cone}
+\begin{lemma}[Oracle]\label{l:cone}
+Let \(h\ge2\) be even, \(h+2<2\floor X\), \(T\ge1\), and \(Z=\{z\}\) or
+\(\{y,z\}\subseteq\faixa\). There exists a primitive tangent covering \(Z\),
+with or without the admissibility requirement, if and only if there exist
+integers \(u\ge1,\ 1\le v\le T,\ s\equiv u+v\bmod2\) satisfying the
+corresponding filter condition and
+\[
+ vx^2+uN\le sx\quad(x\in Z),\qquad
+ (s-h-2)^2+1\le4Nuv.
+ \tag{4}\label{cone}
+\]
+The test does not require enforcing \(\gcd(u,v)=1\) during the search.
+\end{lemma}
+\begin{proof}
+In the forward direction, take \(s=S_0+h\). Since \(N\) is non-square,
+\(S_0\ge 2\sqrt{Nuv}\ge 2\sqrt N>2\floor X>h+2\), so \(s-h-2=S_0-2>0\).
+Because \(S_0-2<2\sqrt{Nuv}\), squaring both positive sides and using
+integrality gives \((s-h-2)^2+1\le 4Nuv\).
+
+In the reverse direction, the first inequality yields
+\(s\ge H_{u,v}(x)\ge 2\sqrt{Nuv}\ge 2\sqrt N>2\floor X>h+2\), so
+\(s-h-2>0\). The unit offset in \eqref{cone} encodes
+\(s-h-2<2\sqrt{Nuv}\) strictly, including when \(4Nuv\) is a perfect square.
+Parity then forces \(s-h\le S_0\), hence \(s\le S_0+h\). If
+\(g=\gcd(u,v)\ge2\), then the excess \(G_{u,v}=H_{u,v}-2\sqrt{Nuv}\) is
+strictly less than \(h+2\) at every point of \(Z\). For the reduced pair
+\((u/g,v/g)\) the excess is strictly less than \((h+2)/g\le h\), which
+suffices regardless of the new parity. In the admissible branch, \(g\) is a
+unit modulo \(W\), so dividing \(Nuv\) by \(g^2\) preserves every character
+\(\chi_\ell\); in the unconstrained branch no character needs to be preserved.
+\end{proof}
+
+The quadratic inequality is equivalent to the second-order cone constraint
+\[
+ \|(s-h-2,1,Nu-v)\|_2\le Nu+v,
+\]
+whose right-hand side is positive. For each permitted residue class modulo
+\(W\), substitute \(u=u_0+Wi,\ v=v_0+Wj,\ s=u+v+2k\). The preimage is a convex
+semialgebraic set in three integer variables, of bounded degree and bounded
+number of constraints (in the unconstrained branch, set \(W=1\)). For fixed
+\(W\), the bit-length of the coefficients is \(O(\log(NTh))\). By the
+fixed-dimension integer optimization algorithm of Khachiyan and Porkolab
+\cite[Theorems 1.1--1.2]{R14}, integer feasibility and extraction of an
+integer witness run in polynomial time in this bit-length. For fixed \(W\) and
+\(T,h\le N^{O(1)}\), each query takes \(\pl N\) bit operations. If \(W\)
+grows, enumerating up to \(W^2\) residue classes carries its own cost. Binary
+search on the second point requires \(O(\log N)\) queries per reach, since any
+interval covering \(y\) and \(z\) covers all integers between them.
+
+\paragraph{Direct enumeration for finite control.}
+In practical prototypes, one may restrict \(bu-av\) around a convergent \(a/b\)
+and prune the resulting progressions with phase tests. For finite
+certification, however, we use an exact direct sweep. From
+\(\abs{z\sqrt v-\sqrt{uN}}<\sqrt{(h+2)z}\) it follows that
+\[
+ |vz^2-uN|\le F_v(z)=2z\ceil{\sqrt{v(h+2)z}}+(h+2)z.
+ \tag{5}\label{fv}
+\]
+For each \(v\), it suffices to test all numerators \(u\) in this range against
+\eqref{bloco}. Neither this sweep nor heuristic pruning inherits the
+polynomial bit-complexity bound of the general convex oracle.
+
+\section{Anchors, spacings, and reference covering}\label{sec:ancoras}
+Write \(\alpha=z^2/N\) and \(c=\sqrt{uN/v}\). Since \(N\) is odd and
+non-square, \(1/2<\alpha<1\). Two exact forms of the excess are
+\[
+ G_{u,v}(z)=\frac{v(z-c)^2}{z}
+ =\frac{N}{z}\frac{(v\alpha-u)^2}{(\sqrt{v\alpha}+\sqrt u)^2}.
+ \tag{6}\label{excesso}
+\]
+The inequality \(G\le h\) suffices for coverage, and coverage implies
+\(G<h+2\le2h\). Since \(1/2<\alpha<1\), we have
+\(G\le3X|v\alpha-u|^2/v\). Conversely, expanding the square in the estimate
+that led to \eqref{fv}, every tangent covering \(z\) satisfies
+\[
+ |v\alpha-u|\le 2\sqrt{2v/V^3}+2/V^3\le5\sqrt{v/V^3}.
+ \tag{7}\label{erro}
+\]
+
+\subsection{The arithmetic gap parameter}
+Along each progression \((u,v)=(c',d')+m(a,b)\) with primitive positive
+integers \(a,b\) and \(bc'-ad'=\pm1\), mark the admissible indices
+\(m\bmod W\). Without imposing a denominator cap or range restriction, let
+\(J=J_W(N)\) be the maximum over all such progressions of the spacing between
+successive marked indices, including wrap-around modulo \(W\) (if only one
+residue is marked, the spacing is \(W\); for \(W=1\), set \(J=1\)).
+
+\begin{lemma}\label{l:gap}
+One has \(1\le J\le W\), and \(J\) can be computed solely from the Legendre
+symbols of \(N\) at the primes dividing \(W\).
+\end{lemma}
+\begin{proof}
+Modulo \(\ell\mid W\), if \(ab\equiv 0\pmod\ell\), then \(Nuv\) is a
+nonconstant linear function of \(m\) with slope \(\pm N\) by the determinant
+condition. If \(t=ab\not\equiv 0\pmod\ell\), the two roots of \(uv\equiv0\)
+are separated by \(\pm t^{-1}\); translating their midpoint to \(0\) rewrites
+admissibility as
+\[
+ \chi_\ell(Nt)\chi_\ell\big(j^2-(2t)^{-2}\big)=-1.
+\]
+In this quadratic case there are \((\ell-2+\chi_\ell(Nt))/2\) accepted
+indices: indeed \(\sum_{x\bmod\ell}\chi_\ell(x(x-1))=-1\), because the
+solutions to \(y^2\equiv x(x-1)\) correspond to the \(\ell-1\) factorizations
+\((2x-1-2y)(2x-1+2y)\equiv1\). Both local types have at least one accepted
+index since \(\ell\ge5\). Combining the local sets by the CRT shows that every
+block of \(J\) consecutive indices contains an accepted index and \(J\le W\).
+
+To maximize the gap, local types may be varied independently across
+\(\ell\mid W\). Choose residues for \(a,b\) modulo each \(\ell\mid W\), never
+both zero. Pick \(a>0\) matching its prescribed residues modulo \(W\); then
+use the CRT to pick \(b>0\) matching its prescribed residues modulo \(W\) and
+coprime to every prime divisor of \(a\) outside \(W\). Since \(a\) and \(b\)
+never vanish simultaneously modulo any \(\ell\mid W\), we obtain
+\(\gcd(a,b)=1\). B\'ezout's identity then supplies a pair \((c',d')\) of
+determinant \(1\). Both linear orientations arise by choosing which
+coordinate vanishes modulo \(\ell\); in the quadratic case, reversing the
+determinant sign merely swaps the two roots. A local shift at each prime
+corresponds to a single shift modulo \(W\), which preserves cyclic gaps.
+\end{proof}
+
+\subsection{A slack construction}\label{sec:folga}
+Set
+\[
+ Q=\ceil{32J^{2/3}V},\qquad K_0=256,
+ \qquad U=\max(Q,K_0V^3/b^2),\qquad t=\min(1/e,U),
+\]
+where \(a/b\) is the last regular continued-fraction convergent to \(\alpha\)
+with denominator \(b\le Q\), \(e=|b\alpha-a|\), and \(1/0=+\infty\). The
+determinant identity between consecutive convergents gives \(e\le1/Q\) (using
+the next denominator if the expansion has not terminated; if it has, \(e=0\)).
+Because \(Q\ge2\) and \(1/2<\alpha<1\), we have \(1/2\le a/b\le1\).
+
+In the progression \(bu-av=\operatorname{sgn}(b\alpha-a)\) (with either unit
+sign when \(e=0\)), Lemma~\ref{l:gap} provides an admissible tangent with
+\(t\le v\le t+Jb\). Its numerator is positive for large \(Q\) and primitivity
+is automatic. From \(b(v\alpha-u)=v(b\alpha-a)-(bu-av)\) we get
+\(|v\alpha-u|\le Je+\mathbf1_{t=U}/b\). Using \(v\ge t\ge Q\) and, in the
+second term, \(v\ge U\) when \(t=U\), we obtain
+\[
+ \frac{G_{u,v}(z)}h
+ \le \frac{6J^2 V^3}{Q^3}+\frac{6}{K_0}<\frac18.
+ \tag{8}\label{folga}
+\]
+
+Suppose now that \(T\ge T_0\) and \(JQ\le T/4\). If \(v>T\), then
+\(U\ge t>3T/4>Q\), whence \(U=K_0V^3/b^2\) and
+\[
+ e<4/(3T),\qquad b\le A\sqrt{V^3/T},\qquad A=\sqrt{4K_0/3}.
+ \tag{9}\label{ancora}
+\]
+In particular, the anchor \(a/b\) satisfies the cap. By \eqref{excesso}, using
+\(\alpha,a/b\ge1/2\) and \(T^2\ge T_0^2\ge 4\sqrt2\,V^3\), it satisfies
+\[
+ G_{a,b}(z)\le Xe^2/(\sqrt2\,b)\le 2h/(9b).
+ \tag{10}\label{folgaanc}
+\]
+Hence one may use the B\'ezout neighbor if \(v\le T\) and the anchor \(a/b\)
+otherwise.
+
+\begin{lemma}[Auxiliary covering from \cite{Art1}]\label{l:ref}
+For fixed \(W\) and \(T=T_0\), there exists a covering of \(O_W(V^2)\) blocks
+with \(O_W(V^{3/2})\) exceptions.
+\end{lemma}
+\begin{proof}
+We have \(JQ=o(T_0)\). Apply the preceding construction to each pending point
+and advance past the left endpoint of the chosen interval. Only anchors from
+case \eqref{ancora} can cost an exception, and each is used at most once.
+There are \(O(b)\) relevant numerators for each \(b\ll V^{3/4}\), giving the
+bound on \(E\).
+
+To count all blocks, fix the approximation anchor \(a/b\) and set
+\(d=|\alpha-a/b|\le1/(bQ)\). The denominator \(v'\) actually used satisfies
+\[
+ v'\ll_W V+\min\big((bd)^{-1},V^3/b^2\big),
+\]
+because \(v\le t+Jb\) for the neighbor and \(b\le Q\) for the fallback anchor.
+By \eqref{folga} and \eqref{folgaanc}, the current distance to the center is
+at most \(\sqrt{2hz/(9v')}\). If \(y\le z\) lies in \(\faixa\) and \(z-y\)
+is below a sufficiently small absolute constant times \(\sqrt{Xh/v'}\), the
+triangle inequality in \eqref{excesso} gives \(G(y)\le h\), since
+\(y\ge X/\sqrt2\). The next pending integer, if any, lies beyond this stretch.
+Since \((z^2-y^2)/N\asymp(z-y)/X\), the advance in slope is at least a
+\(W\)-dependent positive constant times
+\[
+ \min\left(V^{-2},\ \max\left(b/V^3,\sqrt{bd}/V^{3/2}\right)\right).
+ \tag{11}\label{avanco}
+\]
+
+On each side of \(a/b\), consider the increasing potential
+\(F(d)=V^2d+\sqrt{1+dV^3/b}\). An advance of order at least \(V^{-2}\) changes
+the first term by at least a positive constant. In the other case, setting
+\(s=dV^3/b\), the change in \(s\) is at least \(c_W\max(1,\sqrt s)\). Moving
+away from \(a/b\), rationalizing the difference of square roots at this
+minimum increment yields numerator equal to the increment and denominator
+\(O_W(1+\sqrt s)\); moving toward \(a/b\), the denominator is at most
+\(2\sqrt{1+s}\). In either direction the second term changes by at least a
+positive constant.
+
+Steps attributed to the same anchor on the same side have disjoint slope
+interiors, even when interleaved with other anchors. Count separately the step
+exiting the side or the strip \(d\le1/(bQ)\), and termination at the domain
+boundary; each exit occurs at most once by monotonicity. The total available
+variation of \(F\) is \(O_W(1+V/b)\). Summing over all anchors gives
+\(O_W(\sum_{b\le Q}b(1+V/b))=O_W(V^2)\).
+\end{proof}
+
+
+\section{Near-optimality and dominance}\label{sec:provas}
+\subsection{Comparison with an arbitrary covering}
+\begin{lemma}\label{l:comp}
+In \eqref{regime}, with \(T=T_0\), every duplicate-free reference covering of
+costs \(E,B\) satisfies
+\[
+ B_P\le B+O(E+\sqrt T\,E^{3/4}).
+ \tag{12}\label{comp}
+\]
+\end{lemma}
+\begin{proof}
+Every relevant tangent has center \(c\asymp X\) by \eqref{excesso}, since
+\(|c-z|<\sqrt{2hX/v}=o(X)\). Its real width before clipping is
+\[
+ \frac{\sqrt{(S_0+h)^2-4Nuv}}{v}\asymp\sqrt{Xh/v},
+\]
+because \(2\sqrt{Nuv}=2vc\) and \(h\le S_0+h-2vc<h+2\). The integer count
+differs from the real width by at most \(1\). Hence the full unclipped integer
+interval contains at least \(d_*\asymp\sqrt{Xh/T}\) integers, with
+\(d_*\to\infty\). Clipping at a domain boundary can invalidate this last
+estimate.
+
+Each admissible block of the reference covering contains at most one starting
+point of a step of \(P\), by maximum reach. In an exceptional block of the
+reference covering containing \(m\) integers, list the starting points of
+admissible steps of \(P\) that fall inside it in decreasing order. For any
+three consecutive starts \(z_1>z_2>z_3\) in this list, the admissible interval
+chosen at \(z_2\) cannot contain \(z_1\) (otherwise the choice at \(z_1\) would
+already have reached \(z_2\)) and cannot contain \(z_3\) (which remains pending
+after the step at \(z_2\)). Hence the \emph{full unclipped} interval chosen at
+\(z_2\) lies strictly between \(z_3\) and \(z_1\), with no boundary clipping.
+Taking triples that share only their first and last starts accommodates at most
+\(O(1+m/d_*)\) admissible starts inside that block. Exceptional steps of \(P\)
+are counted separately, at most \(E_*\le E\) in total.
+
+Since \(u/v=c^2/N\asymp1\), there are \(O(v)\) relevant numerators per
+denominator. In a list of \(E\) distinct pairs, the \(j\)-th smallest
+denominator is \(\gg\sqrt j\). The sum of clipped cardinalities of the \(E\)
+exceptional blocks is therefore
+\(O(E+\sqrt{Xh}\sum_{j\le E}j^{-1/4})=O(E+\sqrt{Xh}\,E^{3/4})\). Dividing by
+\(d_*\) and summing all contributions yields \eqref{comp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:h8}]
+Proposition~\ref{p:marcas} gives the primary minimum \(E_*\). By
+Lemma~\ref{l:ref}, \(E_*\ll_W V^{3/2}\), and \eqref{comp} yields
+\(B_*\le B_P\ll_W V^2\). Summing widths over any integer covering gives
+\(X\ll B+\sqrt{Xh}\,B^{3/4}\), whence \(B\gg V^2\). Applying \eqref{comp} to
+a lexicographically optimal covering, the term \(\sqrt T\,E_*^{3/4}\) is
+\(O_W(V^{3/4+9/8})=O_W(V^{15/8})\). Dividing by \(B_*\gg V^2\) completes the
+proof. The argument relies on maximum reach among admissible intervals as well
+and does not determine the optimal error exponent.
+\end{proof}
+
+\subsection{Why competing intervals are contained}
+\begin{proof}[Proof of Theorem~\ref{t:h9}]
+Since \(JQ\ll J^{5/3}V\) and \(T_0\gg V^{3/2}\), the hypothesis
+\(V\ge C_0(1+J^{10/3})\) ensures \(JQ\le T/4\) for \(C_0\) sufficiently large.
+If \(z\) has no admissible tangent, the B\'ezout neighbor of \eqref{folga}
+necessarily exceeds the cap \(T\), so \eqref{ancora} and \eqref{folgaanc} hold.
+For any distinct primitive rival \(u/v\) covering \(z\), \eqref{erro} gives
+\[
+ 1\le |bu-av|\le ve+b|v\alpha-u|
+ \le \tfrac43 v/T+5A\sqrt{v/T}.
+\]
+Since \(v/T\le1\), it follows that \(v\ge\kappa T\) with
+\(\kappa=(4/3+5A)^{-2}\). If \(y\in\faixa\) also belongs to the rival
+interval, the first identity of \eqref{excesso} yields
+\(|y-z|\le(\sqrt y+\sqrt z)\sqrt{(h+2)/v}\le2\sqrt{2Xh/v}\). Applying the
+triangle inequality relative to the center of the anchor \(a/b\) and
+multiplying by \(\sqrt{b/(yh)}\) gives
+\[
+ \sqrt{G_{a,b}(y)/h}
+ \le 2^{1/4}\sqrt{2/9}+2^{7/4}\sqrt{b/v}<1
+ \quad\text{whenever }v\ge100b.
+\]
+This holds as soon as \(\kappa T\ge100A\sqrt{V^3/T}\). For \(T\ge T_0\), the
+ratio of the left-hand side to the right-hand side grows at least as a
+positive constant times \(V^{3/4}\), which only requires enlarging \(C_0\) by
+an absolute constant. Containment therefore holds for every integer in the
+clipped rival interval.
+
+To construct a covering attaining both minima at \(T=T_0\), run policy \(P\)
+using Lemma~\ref{l:cone}. At each witness mark, store the anchor \(a/b\) from
+\eqref{ancora}, which has maximum reach and can be computed directly from the
+convergent. (A tie at the left endpoint alone does not justify storing a
+representative that is shorter on the right.) To locate the anchor one may also
+use \(W\) in place of \(J\) with the corresponding threshold for fixed \(W\);
+forming \(Q\) and testing comparisons against \(T_0\) require only fixed
+integer powers. By Theorem~\ref{t:h8}, the first pass takes \(O_W(V^2)\) steps.
+By containment and Proposition~\ref{p:marcas}, every lexicographically optimal
+solution remains optimal after replacing its exceptions with the stored
+anchors. In the second pass, allow only these stored anchors together with all
+admissible tangents, and maximize reach without priority. Every covering in
+this restricted family uses all \(E_*\) anchors, so the exchange argument of
+Section~\ref{sec:marcas} minimizes the total block count. Sorting the anchors
+by right endpoint and maintaining prefix minima of their left endpoints answers
+anchor reach queries in logarithmic time, giving \(O_W(V^2\pl N)\) bit
+operations in total.
+
+For \(V\) below the threshold, \(T_0\) is bounded in terms of \(W\) and
+\eqref{erro} bounds \(u\). One may enumerate the family directly and run the
+endpoint-event recurrence of Section~\ref{sec:finita} without scanning all
+\(O(X)\) integers. A covering at \(T_0\) always exists, since the last
+convergent with denominator at most \(T_0\) satisfies \(e\le1/T_0\) and
+\(G\le X/(\sqrt2\,T_0^2)<h\).
+\end{proof}
+
+\section{Growing filters and geometric cost}\label{sec:densidade}
+\begin{proposition}[Sparsity]\label{p:h2}
+In \eqref{regime}, assume \(W=o(V)\) with the arithmetic conditions of
+Section~\ref{sec:modelo}. Before imposing primitivity, the fraction of
+admissible residue classes in the residual plane is
+\[
+ \rho_W=2^{-\omega(W)}(\vp(W)/W)^2.
+\]
+Any covering using only admissible tangents requires
+\(B\gg\rho_W^{-1/3}V^2\), even without a denominator cap.
+\end{proposition}
+\begin{proof}
+For each \(u\not\equiv0\bmod\ell\), there are \((\ell-1)/2\) choices of
+\(v\bmod\ell\) with the required sign. The CRT multiplies these densities, and
+imposing primitivity only reduces the count. For \(t\ge W\), all relevant
+tangents of denominator up to \(t\) lie in a rectangle
+\(u\ll t,\ v\le t\). Covering it by \(O((t/W)^2)\) complete \(W\times W\)
+squares bounds the admissible count by \(O(\rho_W t^2)\).
+
+The sum of block cardinalities for \(v<W\), even without filtering, is
+\(O(W^2+\sqrt{Xh}\,W^{3/2})=o(X)\), leaving \(\gg X\) uncovered integers. For
+the remaining denominators in increasing order, \(v_j\gg(j/\rho_W)^{1/2}\).
+The upper bound on interval width, valid also for singleton intervals, gives
+\[
+ X\ll B+\sqrt{Xh}\,\rho_W^{1/4}B^{3/4}.
+\]
+If the second term dominates, isolating \(B\) yields the claim. If the first
+term dominates, \(B\gg X\) suffices, because \((\ell-1)^2\ge2\ell\) for
+\(\ell\ge5\) implies \(\rho_W\ge1/W\) and \(W=o(V)\).
+\end{proof}
+
+\section{Application: what a common mask guarantees}\label{sec:mascaras}
+\subsection{Exact image and prime powers}
+For \(\gcd(N,M)=1\), consider the modular image
+\[
+ \mathcal H_M(u,v)=\{vx+uNx^{-1}\bmod M:x\in(\Z/M\Z)^\times\}.
+\]
+Every height arising from a divisor of \(N\) belongs to \(\mathcal H_M(u,v)\).
+If \(\ell\) is an odd prime and \(\ell\nmid uvN\), put \(C=uvN\) and \(t=vx\).
+The quadratic \(t^2-St+C\equiv0\pmod{\ell^e}\) has a solution if and only if
+\(S^2-4C\) is a square modulo \(\ell^e\) (including zero), and any root is a
+unit. Over \(\F_\ell\), the involution \(t\leftrightarrow C/t\) pairs each
+fiber and has \(1+\chi_\ell(C)\) fixed points, so the image has
+\((\ell+\chi_\ell(C))/2\) elements.
+
+\paragraph{Prime-power counts \cite{R08}.}
+For \(e\ge2\), let \(Q_\ell(j)\) denote the number of squares modulo
+\(\ell^j\) (including zero), with \(Q_\ell(0)=1\). The cardinality of
+\(\mathcal H_{\ell^e}(u,v)\) is
+\[
+ \begin{cases}
+  \ell^{e-1}(\ell-1)/2, &\chi_\ell(C)=-1,\\
+  \ell^{e-1}(\ell-3)/2+2Q_\ell(e-2), &\chi_\ell(C)=1.
+ \end{cases}
+\]
+Indeed, every nonzero square in \(\F_\ell\) lifts uniquely digit by digit via
+Hensel's lemma. In each of the two critical classes when \(\chi_\ell(C)=1\),
+\(2S\) is a unit, so \(S\mapsto S^2-4C\) maps that class bijectively onto the
+multiples of \(\ell\) modulo \(\ell^e\); the squares among those multiples are
+precisely the residues of the form \(\ell^2 t^2\), giving the second term.
+
+If \(\ell\mid uv\), exactly one coefficient vanishes in \(\F_\ell\) and the
+image in every prime power \(\ell^e\) is the full set of units: the difference
+of heights at \(x,y\) is \((x-y)(v-uN/(xy))\), whose second factor is
+invertible. By contrast, testing only whether the discriminant \(S^2-4C\) is a
+square modulo \(\ell\) admits all \(\ell\) classes. This distinction matters
+when interpreting residual costs. Modulo \(35\), the sign pairs \((+,+)\) and
+\((-,-)\) yield \(12/35\) and \(6/35\) of the period, respectively; modulo
+\(1\,225=5^2 7^2\), they yield \(112/1\,225\) and \(210/1\,225=6/35\),
+reversing the preference order.
+
+\subsection{One or two omissions per prime}
+Adopt a step \(s_t\mid24\) such that every true height of block \(t\) lies in
+a known residue class modulo \(s_t\), as in the normalization of \cite{Art1}.
+Let \(S_{0,t}\) be the first value in that class from the vertex and set
+\(r=(S-S_{0,t})/s_t\). The parity case is \(s_t=2\). The unit property
+underlying steps modulo \(24\) is discussed in \cite{R13}; the argument below
+uses only the residue-class hypothesis and invertibility of \(s_t\) modulo
+\(W\).
+
+\begin{proposition}[Universal mask]\label{p:m3}
+For each tangent there exists \(0\le c_t<W\) such that every true index
+satisfies \(\gcd(r+c_t,W)=1\). Conversely, any period-\(W\) mask that, under
+translations, retains the full local image of \emph{every} primitive tangent
+must have at least \(\vp(W)\) classes.
+\end{proposition}
+\begin{proof}
+At each prime \(\ell\mid W\) the image has at most \(\ell-1\) elements. Shift
+one omitted index class to \(0\) modulo \(\ell\) and combine the shifts by the
+CRT. For \(u=W,\ v=W+1\), the height is \(x\bmod W\); as \(x\) ranges over
+units, exactly \(\vp(W)\) residue classes occur, and invertible affine
+re-indexing preserves cardinality.
+\end{proof}
+Requiring coverage of all primitive tangents includes the degenerate cases
+\(\ell\mid uv\). In St\u anic\u a \cite{R09}, by contrast, the babystep index
+arises from a nondegenerate quadratic image in the residue-known coefficient
+lattice of \cite{R04}, where every translated image avoids
+\((\ell-\chi_\ell(-1))/4\) residues per prime. Proposition~\ref{p:m3} does not
+restrict the forbidden-residue fraction in that narrower lattice family, and
+the translation mechanism for common forbidden residues has that precedent.
+
+Let \(E_L(W)\) be the first \(L\) nonnegative integers coprime to \(W\), and
+let \(D_L\) be the next one. The last guaranteed layer has index
+\(D_L-1-c_t\) (requiring positive advance). For \(W=35,\ L=129\), we have
+\(D_L=188\), so even the worst phase covers through \(r=153\). Here a
+\emph{leaf} is a root \(\beta^e\) (\(e\in E_L(W)\)) of the common polynomial,
+with \(\beta=g^{24}\) and \(g\in(\Z/N\Z)^\times\). For \(N=pq\) as in
+Section~\ref{sec:modelo}, the evaluation point
+\[
+  g^{(24/s_t)(vN+u-S_{0,t}+s_t c_t)}
+\]
+is congruent to \(\beta^{r+c_t}\) modulo \(q\) when \(S=vp+uq\), because
+\(vN+u-S=(q-1)(vp-u)\). One recovers \(r=e-c_t\), checks the original bounds,
+and tests for an integer square root and divisibility. A coincidence modulo
+\(N\) or a GCD equal to \(N\) requires separate splitting.
+
+To distinguish the leaves modulo each prime factor of \(N\), it suffices to
+verify \(\gcd(\beta^j-1,N)=1\) for \(1\le j<D_L\). Requiring
+\(\ord_N(g)>24D_L\) rules out global equality in this pretest; if a product
+yields GCD \(N\), descending to subproducts and leaves extracts a proper
+factor. Large order modulo \(N\) alone does not guarantee large order modulo
+each prime factor \cite{R05}. For a shifted list up to \(e_{\max}\), testing
+all differences up to \(e_{\max}\) with the actual base suffices.
+
+\paragraph{List scaling.}
+Write \(d_1=\vp(W)/W\). Complete periods give \(D_L=L/d_1+O(W)\). Taking \(W\)
+to be the product of primes from \(5\) to \(y=c\log L\) with \(c>0\)
+sufficiently small yields \(W\le\sqrt L\) by the prime number theorem
+\cite{R42} (any common factor with \(N\) is handled beforehand). The finite
+Euler product over primes up to \(y\) dominates \(\sum_{n\le y}1/n\), and
+omitting \(2\) and \(3\) changes only the constant. Hence
+\(1/d_1\gg\log\log L\), giving guaranteed height \(\gg L\log\log L\). Applying
+the unfiltered case of Lemma~\ref{l:ref} with a common even height below this
+guarantee gives
+\[
+ B\ll N^{1/3}(L\log\log L)^{-2/3},\qquad
+ L+B\ll N^{1/5}/(\log\log N)^{2/5}
+\]
+for \(L\asymp N^{1/5}/(\log\log N)^{2/5}\). These are structural counts;
+preparing phases, base, leaves, evaluation points, product trees, and factor
+extraction carries additional cost, and the bit-complexity speedup of
+\cite{R04} has its own proof.
+
+\paragraph{The minimal class.}
+For an admissible tangent there are \((\ell+1)/2\) omitted classes in the
+normalized index modulo \(\ell\). The set of omitted classes intersects its
+translate by \(1\), since the sum of the two cardinalities exceeds \(\ell\).
+Aligning two consecutive omissions to \(0\) and \(1\) at each prime leaves
+\(\prod_{\ell\mid W}(\ell-2)\) classes by the CRT: \(15\) instead of \(24\)
+for \(W=35\). For parity modulo \(35\) there is a further specialization: up to
+translation, pairs modulo \(5\) have two possible distances and triples modulo
+\(7\) have the form \(\{0,\pm a\}\) with \(a\in\{1,2,3\}\). Enumerating
+\(t+C/t\) over non-residues confirms all six combinations, each of which
+translates into \(\{0,1,2\}\bmod5\) and \(\{0,1,2,4\}\bmod7\). That mask has
+\(12\) classes and yields \(23\) exponents in \([0,66]\); it is distinct from
+the two-omission mask.
+
+\begin{corollary}[Same leaf budget]\label{c:h2}
+Let \(d_2=\prod_{\ell\mid W}(1-2/\ell)\), \(W=o(L)\), and
+\(W=o((X/(L/d_2))^{1/3})\). Consider vertex windows with steps dividing
+\(24\), using the first \(L\) permitted exponents up to the first omitted one.
+If \(B_2\) is the minimum block count imposing the admissible class and
+omitting exactly two consecutive classes per prime, then there exists a
+universal covering of size \(B_1\) omitting one class per prime such that
+\[
+ \frac{B_2}{B_1}\gg \rho_W^{-1/3}(d_2/d_1)^{2/3}
+ =2^{\omega(W)/3}\prod_{\ell\mid W}
+      \left(1-\frac1{(\ell-1)^2}\right)^{2/3}
+ \gg 2^{\omega(W)/3}.
+\]
+\end{corollary}
+\begin{proof}
+Counting periods gives guaranteed height \(\gg L/d_1\) in the universal branch
+and height at most \(O(L/d_2)\) in the admissible branch, including the
+initial phase of size \(O(W)\) and bounded step adjustment. Passing to a
+smaller common even height in the first branch and enlarging to a larger common
+even height in the second, apply Lemma~\ref{l:ref} (unfiltered) and
+Proposition~\ref{p:h2}, respectively. The infinite product has a positive lower
+bound since \(\sum_{\ell\ge5}(\ell-1)^{-2}<\infty\).
+\end{proof}
+This comparison is one-sided: it leaves open sparser lists, partial filters,
+and mixed policies. The requirement of covering every integer is essential.
+
+\subsection{A restriction on the upper side}\label{sec:limpa}
+\paragraph{Sketch of the coprime-to-\(30\) variant.}
+Replace the range by \([\ceil X,\floor{\sqrt{2N}}]\), the height by an even
+integer \(\delta\ge2\), and the filter by \(\gcd(uv,30)=1\) (call approved
+tangents \emph{clean}). Set \(V_c=(X/\delta)^{1/3}\to\infty\) and
+\(T=\ceil{8(2N)^{1/4}/\sqrt\delta}\). One expects minimum exceptional cost
+\(\Theta(V_c^{3/2})\) and a hybrid covering of \(O(V_c^2)\) blocks. We detail
+the parity adjustment needed to avoid applying the lower-range theorem blindly.
+
+Choose \(bc'-ad'=\pm1\) with the sign of the error (arbitrary if the error is
+zero). If \(a\) and \(b\) are both odd, a neighbor with both coordinates odd
+requires an even determinant: take \((u,v)=m(a,b)+D(c',d')\) with \(D=2\) and
+\(m\) odd (then \(\gcd(u,v)\) divides \(2\) and is odd, hence \(1\)). If
+\(ab\) is even, take \(D=1\) and the parity of \(m\) making both coordinates
+odd. Each of \(3\) and \(5\) excludes at most two residue classes of \(m\), so
+a clean pair occurs within every \(30\) indices. In the construction of
+Section~\ref{sec:folga}, replace \(1/e\) by \(D/e\) and \(K_0V^3/b^2\) by
+\(C'D^2 V_c^3/b^2\), with \(Q=\ceil{CV_c}\) and large constants. The error is
+at most \(30e+D\mathbf1_{t=U}/b\). If the cap is exceeded, \(e\le D/(T-30Q)\)
+and \(b\ll V_c^{3/4}\). Since \(a/b\ge1\), the anchor excess is at most
+\(Xe^2/(4b)\). Each fallback anchor is used at most once, and summing \(O(b)\)
+numerators over \(b\ll V_c^{3/4}\) gives the upper bound on exceptions.
+
+For the lower bound, take the integer nearest to \(X\sqrt{a/b}\) in an
+interior sector of \((1,2)\) with \(b\le cV_c^{3/4}\). Then
+\(|b\alpha-a|\ll b/X\), and any rival would satisfy
+\(|bu-av|\ll b\sqrt{T/V_c^3}+Tb/X<1\) for small \(c\) and large \(V_c\), while
+the anchor itself covers the integer by \eqref{excesso}. Applying M\"obius
+inversion to the class \((a,b)\equiv(0,1)\bmod2\) in the sector triangle
+\(B_0\mathcal T\) with \(B_0=cV_c^{3/4}\) yields
+\[
+ \sum_{\substack{d\le B_0\\d\ \text{odd}}}\mu(d)
+ \left(\frac{\operatorname{area}(\mathcal T) B_0^2}{4d^2}
+              +O(B_0/d+1)\right),
+\]
+whose main term has positive factor \(\prod_{\ell>2\text{ prime}}(1-\ell^{-2})\)
+and total error \(O(B_0\log B_0)\). Each counted anchor is exceptional and
+indispensable. A uniform transfer of the step-sum potential to the upper range
+remains to be verified in full; this sketch is not used in the main theorems.
+
+\paragraph{Fifteen leaves.}
+For odd \(N\) and odd \(uv\), enumerating units \(y\bmod16\) in \(y+uvN/y\)
+gives, according to \(uvN\bmod16\),
+\[
+ \begin{array}{c|cccc}
+  uvN & 1,13 & 3,11 & 5,9 & 7,15\\ \hline
+  S & 2,14 & 4,12 & 6,10 & 0,8
+ \end{array}
+\]
+In the index \(r=(S-S_0)/2\bmod8\), the spacings are \(\pm2\) or \(4\). Both
+types fit, after translation, into \(\{0,2,4\}\), whereas two classes cannot
+accommodate both distances. For \(0\le r\le32\) and \(0\le j_t\le7\), there
+are \(15\) exponents \(y=r+j_t\) in this template within \([0,39]\). With
+\(\beta=g^2\), one multiplies the evaluation point by \(\beta^{j_t}\), tests
+distinction up to \(39\), and checks \(r=y-j_t\). Here \(15\) counts leaves in
+a finite window, whereas in the minimal-class construction above it counted
+classes per period. Under the sketched order of exceptions, if
+\(L\asymp\delta\asymp N^{1/5}\), scanning all layers of every exception costs
+order \(N^{3/20}N^{1/5}=N^{7/20}\): savings on the clean branch alone do not
+control total cost.
+
+\section{Computational verifications}\label{sec:finita}
+All statements in this section refer exclusively to the specified inputs. For
+the lower range, set
+\[
+ N_{56}=52\,940\,715\,996\,878\,791,\qquad
+ \faixa=[162\,697\,136,230\,088\,496]\cap\Z,\qquad h=64.
+\]
+This range contains \(67\,391\,361\) integers, with \(T_0=4\,512\). Paths,
+SHA-256 checksums, and commands are provided in the companion verification
+package. All verifiers use exact integer square roots. From the repository
+root, \texttt{python3 -B codigo/reproduzir.py --completa} checks all twelve
+archived reference outputs; \texttt{ausencias.py} checks the negative bounds
+separately, \texttt{coberturas.py} checks the positive lists,
+\texttt{otimos.py} performs the enumeration and optimization for \(N_{56}\),
+and \texttt{pequenos.py} tests pointwise incidence and compares two-point
+decisions with and without primitivity.
+
+\subsection{Certification method}
+With \(s=S_0+h\) and \(d=\floor{\sqrt{s^2-4Nuv}}\), the unclipped endpoints
+are \(\ceil{(s-d)/(2v)}\) and \(\floor{(s+d)/(2v)}\), equivalent to
+\(|2vz-s|\le d\). To enumerate all relevant tangents over \([a_0,b_0]\),
+replace \(F_v(z)\) in \eqref{fv} by \(F_v(b_0)\) and bound \(vz^2\) between
+\(va_0^2\) and \(vb_0^2\); slopes are never restricted to the interval of
+point slopes.
+
+To certify secondary cost for any nonnegative additive cost \(c(I)\) (possibly
+vector-valued with lexicographic order), let \(D(x)\) be the minimum cost to
+cover \([a_0,x]\cap\Z\). Then
+\[
+ D(a_0-1)=0,\qquad
+ D(x)=\min_{I=[l,r]:\,l\le x\le r}\{D(l-1)+c(I)\}.
+ \tag{13}\label{dp}
+\]
+Removing a block containing \(x\) from an optimal covering leaves a covering up
+to \(l-1\), and conversely adding the block extends any such covering. Hence
+endpoint events suffice: processing left endpoints in increasing order while
+maintaining active offers until their right endpoints evaluates \eqref{dp}
+exactly. Intervals of equal cost contained in another may be pruned in this
+recurrence. A second independent check of the primary cost uses witness marks
+verified directly by \eqref{fv}, without consulting the cost table.
+
+\begin{certificate}\label{c:56}
+At \(N_{56},T_0\), there are \(3\,094\,275\) relevant tangents, of which
+\(50\) possess a private integer, all with \(v\le21\). The table compares the
+global optimum against a local heuristic walk (crown A).
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(W\)&Private exceptions&\(E_*\)&\(B_*\)&Crown A blocks\\
+\midrule
+1&0&0&\(3\,735\)&\(3\,774\)\\
+5&33&33&\(5\,695\)&\(6\,009\)\\
+35&43&46&\(7\,821\)&\(8\,360\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A tangent is individually mandatory if and only if it has a private integer,
+since otherwise the union of all other tangents still covers the range. For
+\(W=35\), three additional marks require distinct choices (for instance
+\(12/23,13/19,13/18\)). Policy \(P\) uses \(8\,065\) blocks, whereas the
+global recurrence certifies \(B_*=7\,821\). Heuristic crown variants are not
+used to certify optimality.
+\end{certificate}
+
+\begin{certificate}\label{c:teto}
+With \(W=35\) and fixed vertex origin at \(N_{56}\), the smallest cap
+achieving \(E_*=0\) is \(T=871\,804\). Up to \(v\le871\,803\), exhaustive
+enumeration of \eqref{fv} confirms that no admissible tangent covers
+\(z=230\,088\,496\). The fraction \(871\,803/871\,804\) covers that point, and
+an explicit list of \(8\,868\) admissible blocks covers the entire range. At
+\(T=50\,000\), the anchors \(1/2,3/5,2/3,1/1\) have private exceptional
+witnesses, and at \(T=300\,000\) the anchors \(1/2,1/1\) do; the corresponding
+coverings attain \(4\) and \(2\) exceptions. None of these lists by itself
+certifies minimality of the block count.
+\end{certificate}
+
+\begin{certificate}[Local heuristic failures]
+For \(N=13\,498\,327\,551\,799,\ h=16,\ T=4\,568,\ W=35\), the short crown
+heuristic uses four exceptions where the minimum is three. At
+\(z=2\,845\,871\) it selects \(3/5\) and misses exactly the four admissible
+tangents
+\[
+ 2551/4252,\quad 2584/4307,\quad 2614/4357,\quad 2626/4377,
+\]
+all satisfying \(5u-3v=-1\); the failure is caused by truncating the
+progression indices. For the same \(N,W\) with \(h=64\), the heuristic uses
+zero exceptions at \(T=13\,963\) and one at \(T=14\,000\), even though the
+first covering remains valid at the larger cap. For
+\(N=254\,521\,463\,409\,977,\ h=8,\ T=3\,361,\ W=5\), the admissible tangent
+\(2629/3286\) reaches exactly the missed endpoint \(14\,269\,784\).
+\end{certificate}
+
+The tested crown heuristic uses two determinant passes up to \(3\) and \(7\),
+scales tied to the approximation error, the cap, and \(V\), and breaks ties by
+smallest denominator, with the second pass triggered only when the first fails.
+Across an archived grid of \(1\,296\) configurations, \(33\) failures were
+recorded and all \(1\,296\) exception minima were recovered after repair; the
+verification script checks the archived summary records rather than re-running
+every heuristic trajectory.
+
+\subsection{Prime interaction and residual cost}
+For fixed \(z\), let \(F_t\) be the set of filter primes rejecting a tangent
+\(t\) covering \(z\). A set \(S\) of primes leaves \(z\) without an admissible
+tangent if and only if \(S\) hits every \(F_t\) (the transversal condition,
+directly from the definition). Call \(z\) \emph{ambiguous} if, in addition,
+there are at least two distinct maximal clipped intervals among those covering
+\(z\). To measure geometric multiplicity, sort intervals by increasing left
+endpoint and decreasing right endpoint and retain strict right-endpoint
+records. Any interval containing an active one is also active; however, when
+evaluating a secondary filter cost, contained alternatives with different cost
+must be retained.
+
+\begin{certificate}
+At \(N_{56},T_0,W=5\,005\), there are \(308\,430\) ambiguous positions, and at
+every one of them removing any single prime from \(\{5,7,11,13\}\) restores an
+admissible tangent. Fixing the exceptional intervals from the first pass and
+re-optimizing costs \(12\,626\) blocks, compared with \(12\,321\) in the joint
+optimum. Enumerating the local patterns of Lemma~\ref{l:gap} yields
+\[
+ J_{35}=30,\qquad J_{385}=190,\qquad
+ J_{5005}=\begin{cases}
+ 585,&\chi_{13}(N)=1,\\
+ 680,&\chi_{13}(N)=-1.
+ \end{cases}
+\]
+Take \(N=557\,256\,365\,412\,878\,017,\ h=2,\ T=45\,953,\ W=5\,005\). Here
+\(N>h^2\,720^6\) (so \(V>720\)) while \(J=585\). The three consecutive
+integers \(529\,929\,793\) through \(529\,929\,795\) are ambiguous; at the
+middle integer there are \(608\) primitive covering pairs, zero admissible
+pairs, and four maximal clipped intervals, represented by
+\(64/127,\ 511/1014,\ 575/1141,\ 639/1268\). Thus \(V>J\) does not suffice for
+dominance. This counterexample requires only local enumeration at those three
+integers.
+\end{certificate}
+A full scan of an eleven-entry panel sharing the same character signature and
+cap confirmed ambiguity in six of the eleven entries, including the central
+entry above: after taking the union of admissible intervals, all pairs
+touching each gap were re-enumerated via \eqref{fv}, retaining the original
+domain-clipped endpoints to test inclusion. The character signature determines
+\(J\), but does not alone determine the clipped geometry.
+
+\begin{certificate}\label{c:pareto}
+At \(N_{56},T_0,W=5\,005\), fix \(E=E_*=456\). For each block \(t\), let
+\(r_t\) be the number of indices \(0\le j\le32\) such that
+\((S_{0,t}+2j)^2-4Nu_tv_t\) is a square (or zero) modulo every prime dividing
+\(W\). With \(C=\sum_t r_t\), the recurrence \eqref{dp} yields:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Criterion after minimizing \(E\)&\(B\)&\(C\)\\
+\midrule
+\(B\), then \(C\)&\(12\,321\)&\(12\,124\)\\
+\(19B+10C\)&\(12\,804\)&\(10\,755\)\\
+\(C\), then \(B\)&\(14\,243\)&\(9\,593\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the alternative secondary cost \(S\), defined as the number of blocks
+rejected by at least two filter primes, minimizing \((B,S)\) gives
+\((12\,321,312)\), whereas minimizing \((S,B)\) gives \((65,13\,120)\).
+\end{certificate}
+For each objective, \eqref{dp} is applied to the corresponding cost classes.
+Each used block's window is counted in full even if it overlaps another block.
+For two consecutive points \((B,C),(B',C')\) in the archived \(44\)-point
+frontier, the linear weight \((C-C',B'-B)\) equalizes their costs, so
+minimizing in that direction tests whether any feasible point lies strictly
+below the chord. This does not enumerate non-extreme integer points, nor does
+it assign a CPU time to a layer; a local rule achieving this Pareto frontier
+remains open.
+
+\subsection{Cost controls and change of origin}
+\paragraph{Upper side.}
+For \(N=3\,308\,799\,957\,117\,667,\ \delta=64,\ T=9\,020\), re-enumeration
+confirms \(24\,733\,741\) relevant tangents, \(5\) individually mandatory
+exceptions, and a collective minimum of \(8\). A two-way covering uses
+\(3\,344\) blocks and leaves \(2\,238\) layers in the exact image modulo
+\(18\,480\), whereas the unconstrained covering uses \(1\,477\) blocks and
+leaves \(4\,303\) layers (no secondary optimality is claimed for the first
+list). Comparing the two sieves modulo \(18\,480\) directly gives \(1\,848\)
+residues by the discriminant test versus \(720\) by the unit image at
+\((u,v)=(77,41)\), and \(120\) versus \(60\) at \((43,23)\).
+
+\paragraph{Negative performance control.}
+An archived benchmark on \(N_{56}\) scans the entire range without stopping at
+the first factor. With product trees and batched GCDs of size up to \(64\),
+medians over \(51\) runs were \(1.483\)~ms for the dense unfiltered tree and
+\(1.127\)~ms for \(210\) exact masks, while the single universal mask took
+\(2.729\)~ms and the six-template scheme took \(1.729\)~ms. With one GCD per
+point, the first two medians became \(1.871\) and \(1.981\)~ms. Geometric
+selection, measured separately over \(11\) runs, took \(81.43\) and
+\(366.08\)~ms. The table below lists stage medians (in milliseconds) from the
+same full-range scan with batch size up to \(64\) (medians of different stages
+may come from different runs).
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Dense unfiltered & Exact masks\\
+\midrule
+Setup & \(0.01556\) & \(0.04087\)\\
+Points & \(0.16563\) & \(0.41765\)\\
+Polynomials & \(0.00226\) & \(0.02689\)\\
+Evaluation & \(1.27163\) & \(0.55915\)\\
+GCDs & \(0.02532\) & \(0.06443\)\\
+Exceptions & \(0.00011\) & \(0.01284\)\\
+\midrule
+Measured algebraic total & \(1.48277\) & \(1.12659\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These logs do not isolate divisor extraction in a separate timer. The reported
+environment was a single AMD EPYC 9V45 core with GCC~14.2 and \texttt{-O3}.
+Recomputing medians from archived CSVs does not constitute repeating the
+benchmark, and a sum of separate stage medians does not necessarily equal the
+median of end-to-end runtime. A paired comparison from geometric selection
+through factor extraction under an identical stopping rule remains open.
+
+\paragraph{Moving origin.}
+Here replace \eqref{bloco} by a window over a fixed integer interval
+\([A,B]\). Let \(S\) be the smallest integer of parity \(u+v\) not below the
+discrete minimum of \(H\) on \([A,B]\), and let \(K\) be the number of layers
+of that parity between the discrete minimum and maximum. Require
+\(K\le L=33\) and \(v\le4\,512\). The extrema of \(H\) occur at the endpoints
+and at the integers adjacent to the center lying inside \([A,B]\). For
+\(A<B\), \(w=B-A\), \(m=\floor{(A+B)/2}\), and \(H_0=2(L+1)\), the amplitude
+is strictly less than \(H_0\). Comparing endpoint values and linear
+interpolation of \(zH(z)=vz^2+uN\) at \(m\) yields
+\[
+ |vAB-uN|w<H_0AB,\qquad v(m-A)(B-m)<H_0m.
+\]
+In the second inequality, the chord minus the value at \(m\) equals
+\(v(m-A)(B-m)\), while the endpoint values are bounded above by \(z\max H\)
+and the value at \(m\) is bounded below by \(m\min H\). These two bounds allow
+exhaustively enumerating all candidates and testing \(K\) exactly (for \(w=1\)
+the explicit cap \(v\le4\,512\) is retained; singleton intervals are handled
+directly).
+
+\begin{certificate}
+In the \(3\,603\) archived unconstrained moving-origin ranges for \(N_{56}\),
+with both endpoints fixed, there is a unique feasible primitive pair per range.
+In another covering, the signs \((+,+)\) produce \(8\,456\) ranges; moving
+from modulus \(35\) to \(1\,225\) reduces surviving layers from \(95\,706\) to
+\(25\,614\) while increasing translation-distinct templates from \(127\) to
+\(830\). For \((-,-)\), there are \(8\,608\) ranges, \(48\,726\) layers, and
+\(69\) templates at both moduli (here a template is the nonempty list of
+surviving indices shifted by its minimum element).
+
+On the unconstrained ranges, intersecting the image tests modulo
+\(16,3,25,49\) is equivalent to the exact image modulo \(58\,800\), and the
+period of \(S+2r\) divides \(29\,400\). Out of \(118\,885\) layers,
+\(12\,697\) survive: \(410\) ranges are empty, \(721\) have one layer, \(634\)
+have two, and \(1\,838\) have more than two. Testing only ranges with at most
+two surviving layers directly, in descending order of ranges and ascending
+index order, finds the factor \(212\,064\,011\) in block \(850\) after \(464\)
+scalar tests. Modulo \(1\,680\), \(18\,179\) layers survive, yet \(362\) tests
+in that short branch suffice to reach the same hit.
+\end{certificate}
+The scalar test checks for an integer square discriminant, an integer root in
+the range, and exact divisibility of \(N\). Changing the modulus changes which
+ranges enter the short branch; five supplementary traces include long windows
+in which every range falls into the branch of more than two layers. The
+threshold of two is an implementation choice. Rigidity with fixed endpoints
+does not rule out improvements via different endpoints, and the zero-exception
+moving-origin covering at \(T=4\,512\) does not contradict
+Finite verification~\ref{c:teto}.
+
+\paragraph{Extension and uniqueness.}
+Across five archived moving-origin walks, for every lower endpoint \(A\) above
+the domain minimum, the verifier enumerates all tangents for \([A-1,B]\) under
+the walk's filter and finds none feasible. Since the layers of a subinterval
+form a subset of those of the containing interval, this rules out any further
+leftward extension. To test uniqueness, the verifier keeps \([A,B]\) fixed and
+exhausts all candidates on the unconstrained walk, even after finding a
+feasible pair; the last range, clipped at the domain boundary, is included in
+the count.
+
+\clearpage
+\section{Limitations and independent review}
+The theorems apply to covering every integer in the range; pre-sieving points
+alters the necessity of anchors. The threshold in \(J\) is sufficient and may
+be conservative. Uniformity in \(W\) of the oracle cost and optimality of the
+exponent \(1/8\) are not established. The geometric cost model does not yield
+an asymptotic improvement in integer factorization complexity, and none of the
+observed finite frequencies is interpreted as an asymptotic law.
+
+\paragraph{Priority points for independent review.}
+Readers are invited to audit the proofs and the verification scripts
+independently in the following order:
+\begin{enumerate}
+\item Re-verify the per-anchor step count \eqref{avanco} and the unclipped
+width argument between three consecutive starts in \eqref{comp}, including
+boundary exits.
+\item Check the simultaneous realization of B\'ezout patterns in
+Lemma~\ref{l:gap}, the denominator separation, containment on the clipped
+interval, and tie-breaking in the second pass of Theorem~\ref{t:h9}.
+\item Check the sign and strictness in \eqref{cone}, the GCD reduction, and
+the fixed-dimension hypotheses of \cite{R14}.
+\item Reconstruct the negative bounds via \eqref{fv} before inspecting the
+positive lists, and recompute \eqref{dp} for residual costs without pruning
+alternatives of distinct cost.
+\item Compare the index conventions of \cite{R07,R08,R09} with
+Proposition~\ref{p:m3}, audit the upper-side sketch in
+Section~\ref{sec:limpa}, and verify leaf distinction up to the largest shifted
+difference.
+\end{enumerate}
+
+\paragraph{Scope of the computational package.}
+The companion package re-implements the identified failure cases, validates
+their recorded replacements, and compares archived costs across strategies. It
+does not reconstruct every trajectory of the historical parameter grids, and
+the leaf-distinction pretest on \(N_{56}\) with \(g=2\) checks differences
+up to \(66\) and \(39\) for \(g^2\) and up to \(D_L-1\) for \(g^{24}\) in the
+example \(W=35,L=129\), without executing a full factor-extraction pipeline.
+
+\paragraph{Resources and transparency.}
+The algebraic deductions and inequality proofs are presented explicitly for
+manual verification. Preparation, writing, and verification scripts were
+assisted by AI; independent human mathematical review is still pending.
+Reproducing the computational verifications requires only Python~3.10+ with
+the standard library, with no AI service or network access.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+\end{document}
+

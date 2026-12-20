@@ -1,0 +1,7 @@
+check-m3 | ref-191, 504 linhas | expoente seguinte e faixa de fases conferidos
+check-m3 | W=35 L=129 | D_L=188, r garantido até 153, testemunha (W,W+1) verificada
+check-m4 | W=35 | 15 classes por duas omissões, 6 formatos exatos de 6 classes
+check-m4/check-m11 | máscara de 12 classes, grau 23 até 66 | 210 máscaras da coroa A
+check-m12 | imagens locais em potências ímpares | (++) 12/35 a 112/1225, (--) 6/35 a 210/1225
+check-m10 | mod 16, distâncias 2 e 4, 15 expoentes até 39 | mod 18480 conferido
+check-m3/check-m4/check-m10 | N56, g=2 | diferenças até 66 e 39 em base g², até D_L-1 em base g^24

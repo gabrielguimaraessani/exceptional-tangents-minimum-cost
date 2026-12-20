@@ -1,0 +1,19 @@
+# Cache e ambientes locais
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+
+# Arquivos intermediários de composição. PDF e BBL acompanham a revisão.
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.tmp

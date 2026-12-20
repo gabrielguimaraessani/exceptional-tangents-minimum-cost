@@ -1,0 +1,10 @@
+check-m12 | ++ | B=8456 | vivas 35/1225=95706/25614 | formatos=127/830
+check-m12 | +- | B=8567 | vivas 35/1225=72622/33807 | formatos=100/572
+check-m12 | -+ | B=8515 | vivas 35/1225=64265/36703 | formatos=90/407
+check-m12 | -- | B=8608 | vivas 35/1225=48726/48726 | formatos=69/69
+check-m12 | livre | B=3603 | vivas 35/1225=42185/29227 | formatos=634/1258
+check-m13 | 3603 faixas livres com par primitivo único | extensões dos cinco percursos testadas
+check-m14 | M=48 | 51126/118885 | classes=(0, 0, 109, 3494) | (divisor, bloco, testes)=None
+check-m14 | M=1680 | 18179/118885 | classes=(167, 449, 513, 2474) | (divisor, bloco, testes)=(212064011, 850, 362)
+check-m14 | M=58800 | 12697/118885 | classes=(410, 721, 634, 1838) | (divisor, bloco, testes)=(212064011, 850, 464)
+check-m14 | todas as linhas de ref-83, inclusive os cinco traçados adicionais, conferidas

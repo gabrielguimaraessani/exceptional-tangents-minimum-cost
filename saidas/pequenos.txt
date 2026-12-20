@@ -1,0 +1,9 @@
+check-h7 | N=222473 | marcas 365,336 | E*=2 | fixadas=7 | ótimo conjunto=5
+check-h10 | N=965137 W=5 | sem admissível=0 ambíguos=0 (E,B)=(0,5)
+check-h10 | N=965137 W=35 | sem admissível=24 ambíguos=16 (E,B)=(2,6)
+check-h10 | N=965137 W=385 | sem admissível=103 ambíguos=93 (E,B)=(2,6)
+check-h10 | N=965137 W=5005 | sem admissível=288 ambíguos=248 (E,B)=(5,5)
+check-h12 | três ordens de custo conferidas em cada inteiro da entrada pequena
+check-h6 | decisão do cone com e sem primitividade coincide para todos os pares de pontos
+check-h3 | N=3156573011 W=5 | E*=1 B*=21
+check-h3 | N=3156573011 W=35 | E*=3 B*=28

@@ -1,0 +1,110 @@
+\begin{thebibliography}{10}
+
+\bibitem{R01}
+R.~Sherman Lehman.
+\newblock Factoring large integers.
+\newblock {\em Mathematics of Computation}, 28:637--646, 1974.
+\newblock \href{https://doi.org/10.1090/S0025-5718-1974-0340163-2}{DOI
+  10.1090/S0025-5718-1974-0340163-2}.
+
+\bibitem{R06}
+David Harvey.
+\newblock Recent progress on deterministic integer factorisation.
+\newblock
+  \href{https://web.maths.unsw.edu.au/~davidharvey/talks/rtca2023.pdf}{Author's
+  lecture slides}, 2023.
+
+\bibitem{Art1}
+Gabriel Magalh{\~a}es~Nunes Guimar{\~a}es.
+\newblock Integer coverings of the hyperbola with fixed and moving origins.
+\newblock Zenodo preprint, 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.25437004}; code and data at
+  \url{https://github.com/gabrielguimaraessani/hyperbola-integer-coverings}.
+
+\bibitem{R15}
+David Adjiashvili, Sebastian Stiller, and Rico Zenklusen.
+\newblock Bulk-robust combinatorial optimization.
+\newblock {\em Mathematical Programming}, 149:361--390, 2015.
+\newblock Proof of Lemma 17.
+  \href{https://doi.org/10.1007/s10107-014-0760-6}{DOI
+  10.1007/s10107-014-0760-6}.
+
+\bibitem{R14}
+L.~Khachiyan and L.~Porkolab.
+\newblock Integer optimization on convex semialgebraic sets.
+\newblock {\em Discrete \& Computational Geometry}, 23:207--224, 2000.
+\newblock \href{https://doi.org/10.1007/PL00009496}{DOI 10.1007/PL00009496}.
+
+\bibitem{R19}
+Florin~P. Boca, Byron Heersink, and Paul Spiegelhalter.
+\newblock Gap distribution of {Farey} fractions under some divisibility
+  constraints.
+\newblock \href{https://arxiv.org/abs/1301.0277}{arXiv:1301.0277}, 2013.
+
+\bibitem{R20}
+Jaroslav Han{\v c}l and Ond{\v r}ej Turek.
+\newblock One-sided {Diophantine} approximations.
+\newblock \href{https://arxiv.org/abs/1809.01013}{arXiv:1809.01013}, 2018.
+\newblock Section 4.
+
+\bibitem{R07}
+Markus Hittmeir.
+\newblock Integer factorization as subset-sum problem.
+\newblock \href{https://arxiv.org/abs/2205.10074}{arXiv:2205.10074}, 2022.
+\newblock Sections 2--3, Theorem 3.5 and Lemma 3.6.
+
+\bibitem{R08}
+Amanda Bower, Ron Evans, Victor Luo, and Steven~J. Miller.
+\newblock Coordinate sum and difference sets of {$d$}-dimensional modular
+  hyperbolas.
+\newblock \href{https://arxiv.org/abs/1212.2930}{arXiv:1212.2930}, 2012.
+\newblock Theorem 3.6.
+
+\bibitem{R46}
+{NIST}.
+\newblock {Digital Library of Mathematical Functions}, {\S}27.15, {Chinese
+  Remainder Theorem}.
+\newblock \url{https://dlmf.nist.gov/27.15}.
+
+\bibitem{R09}
+Pantelimon St{\u a}nic{\u a}.
+\newblock Improved deterministic integer factorization by quadratic-image
+  sieving.
+\newblock \href{https://arxiv.org/abs/2611.06580}{arXiv:2611.06580}, November
+  2026.
+\newblock Preprint.
+
+\bibitem{R04}
+David Harvey and Markus Hittmeir.
+\newblock A log-log speedup for exponent one-fifth deterministic integer
+  factorisation.
+\newblock {\em Mathematics of Computation}, 91:1367--1379, 2022.
+\newblock \href{https://arxiv.org/abs/2105.11105}{arXiv:2105.11105}.
+
+\bibitem{R03}
+David Harvey.
+\newblock An exponent one-fifth algorithm for deterministic integer
+  factorisation.
+\newblock {\em Mathematics of Computation}, 90:2937--2950, 2021.
+\newblock \href{https://arxiv.org/abs/2010.05450}{arXiv:2010.05450}.
+
+\bibitem{R05}
+David Harvey and Markus Hittmeir.
+\newblock Deterministic methods for finding elements of large multiplicative
+  order.
+\newblock {\em Research in Number Theory}, 12, 2026.
+\newblock Article 123. \href{https://doi.org/10.1007/s40993-026-00824-0}{DOI
+  10.1007/s40993-026-00824-0}.
+
+\bibitem{R13}
+John~H. Castillo and Jhony~Fernando Caranguay~Mainguez.
+\newblock The set of {$k$}-units modulo {$n$}.
+\newblock \href{https://arxiv.org/abs/1708.06812}{arXiv:1708.06812}, 2017.
+
+\bibitem{R42}
+{NIST}.
+\newblock {Digital Library of Mathematical Functions}, {\S}27.12, {Asymptotic
+  Formulas: Primes}.
+\newblock \url{https://dlmf.nist.gov/27.12}.
+
+\end{thebibliography}
