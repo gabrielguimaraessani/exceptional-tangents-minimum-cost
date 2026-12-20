@@ -5,6 +5,8 @@ Manuscript, verification code, and finite certificate data for the preprint:
 > **Exceptional Tangents and Minimum-Cost Coverings under Quadratic Filters**  
 > Gabriel Magalhães Nunes Guimarães (ORCID: [0000-0001-6289-2233](https://orcid.org/0000-0001-6289-2233))
 
+Published on Zenodo: [10.5281/zenodo.25437695](https://doi.org/10.5281/zenodo.25437695) ([record](https://zenodo.org/records/25437695)); all versions: [10.5281/zenodo.25437694](https://doi.org/10.5281/zenodo.25437694).
+
 ## Contents
 
 - `manuscrito/`: English LaTeX source (`main.tex`, `figuras/escolhas.tex`, `referencias.bib`, `main.bbl`) and compiled manuscript (`main.pdf`, 18 pages).

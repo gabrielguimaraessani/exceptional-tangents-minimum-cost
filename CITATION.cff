@@ -9,13 +9,19 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/exceptional-tangents-minimum-cost"
-# doi: [DOI-ZENODO]
+doi: "10.5281/zenodo.25437695"
+url: "https://zenodo.org/records/25437695"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25437694"
+    description: "The concept DOI of the work."
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Exceptional Tangents and Minimum-Cost Coverings under Quadratic Filters"
   authors:
     - family-names: "Guimarães"
       given-names: "Gabriel Magalhães Nunes"
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
-
+  doi: "10.5281/zenodo.25437695"
+  url: "https://zenodo.org/records/25437695"
